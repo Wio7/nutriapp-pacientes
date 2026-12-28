@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sun, Dumbbell, TrendingUp, Target, CalendarCheck, LogOut } from 'lucide-react';
 import { BotonInstalar } from './boton-instalar';
+import { BotonActualizar } from '@/components/apps/aviso-actualizacion';
 
 const ENLACES = [
   { href: '/hoy', icono: Sun, texto: 'Hoy' },
@@ -41,6 +42,7 @@ export function NavLateral({ nombre }: { nombre?: string }) {
       </nav>
       <div className="p-3 space-y-2 border-t border-slate-100">
         <BotonInstalar className="w-full" />
+        <BotonActualizar className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors" />
         <form action="/api/salir" method="POST">
           <button type="submit" className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
             <LogOut className="h-4 w-4" /> Cerrar sesión

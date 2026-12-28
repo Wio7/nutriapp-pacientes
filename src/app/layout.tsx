@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { AvisoActualizacion } from '@/components/apps/aviso-actualizacion';
 
 export const metadata: Metadata = {
   title: 'NutriApp · Mi dieta',
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: CAPTURAR_AVISO }} />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <AvisoActualizacion />
+      </body>
     </html>
   );
 }
